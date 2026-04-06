@@ -1,0 +1,21 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Document
+        link(rel="stylesheet", href="../css/style.css")
+    body 
+        - var games = [{title: 'rust', releaseDate: '8 февраля 2018', image: '../img/rust.webp'}, {title: 'DOTA 2', releaseDate: '9 июля 2013', image: '../img/dota2.webp'}, {title: 'valorant', releaseDate: ' 2 июня 2020', image: '../img/valo.jpg'}, {title: 'Counter-Strike 2', releaseDate: '27 сентября 2023', image: '../img/cs2.webp'}, {title: 'Tom Clancy’s Rainbow Six Siege', releaseDate: '1 декабря 2015 года', image: '../img/rnbow.webp'}, {title: 'Battlefield 4', releaseDate: '29 октября 2013 года', image: '../img/bfield.webp'}, {title: 'League of Legends', releaseDate: '27 октября 2009 года', image: '../img/lol.jpg'}, {title: 'Fortnite', releaseDate: '25 июля 2017 года', image: '../img/frt.webp'}]
+        .container
+            h1.title Популярные онлайн-игры
+            p Популярные онлайн-игры сегодня - это не просто хобби, а огромные виртуальные миры, обьединяющие миллионы людей по всему земному шару. Они предлагают самые лучшие игровые возможности: От совместного творчества до напряженных соревнований. Эти игры развивают стратегическое мышление, скорость реакции и навыки командной работы, становясь важной частью интернет-культуры.
+            ul.grid
+                each game in games
+                    li.grid__item
+                        article.card
+                            a.card__image(href="")
+                                img(src=game.image)
+                            h2.card__title
+                                a(href="")=game.title
+                            span.card__date="дата выпуска:" + game.releaseDate 
